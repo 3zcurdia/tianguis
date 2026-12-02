@@ -9,7 +9,7 @@ module Tianguis
 
       def list
         table.map do |row|
-          state, name = row.text.to_s.split(': ', 2)
+          state, name = row.text.split(': ', 2)
           {
             id: row.attributes['value']&.value&.to_i,
             state: state.to_s.strip,

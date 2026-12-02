@@ -10,7 +10,7 @@ Gem::Specification.new do |spec|
   spec.authors       = ['Luis Ezcurdia Razo']
   spec.email         = ['ing.ezcurdia@gmail.com']
   spec.license       = 'MIT'
-  spec.summary       = 'Fetchs infro from Mexican Market Information System'
+  spec.summary       = 'Fetches info from the Mexican Market Information System (SNIIM)'
   spec.description   = 'Fetch data from National Market Information System of Mexico (SNIIM)'
   spec.homepage      = 'https://github.com/3zcurdia/tianguis'
 
@@ -30,6 +30,7 @@ Gem::Specification.new do |spec|
 
   spec.required_ruby_version = '>= 3.3'
 
+  spec.add_dependency 'bigdecimal'
   spec.add_dependency 'faraday', '~> 2.0'
   spec.add_dependency 'nokogiri', '>= 1.13.0'
 end

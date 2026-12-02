@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'bigdecimal'
 require 'nokogiri'
 require 'tianguis/parsers/base'
 require 'tianguis/parsers/market'

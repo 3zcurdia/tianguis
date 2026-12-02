@@ -2,7 +2,13 @@
 
 module Tianguis
   class FruitsWeeklySummary < BaseService
-    def initialize(year: Time.now.year, month: 10, week: 1, market_id: 100)
+    attr_reader :year, :month, :week, :market_id
+
+    def initialize(year:, month:, week:, market_id: 100)
+      @year = year
+      @month = month
+      @week = week
+      @market_id = market_id
       super(Anio: year, Mes: month, Semana: week, DestinoId: market_id)
     end
 
@@ -11,11 +17,11 @@ module Tianguis
     end
 
     def parser
-      @parser ||= Parser::FruitsWeekly.new(html: body, year: params[:Anio], month: params[:Mes], week: params[:Semana])
+      @parser ||= Parser::FruitsWeekly.new(html: body, year: year, month: month, week: week)
     end
 
     def price_table
-      @price_table ||= parser.price_table
+      parser.price_table
     end
 
     def products

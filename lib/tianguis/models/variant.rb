@@ -5,7 +5,7 @@ module Tianguis
     attr_reader :name, :quantity, :unit
 
     def initialize(name)
-      @name = name.to_s.strip.sub('.', '')
+      @name = name.to_s.strip.sub(/\.$/, '')
       @quantity, @unit = parse(name)
     end
 

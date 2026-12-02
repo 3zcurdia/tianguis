@@ -63,5 +63,15 @@ module Tianguis
       assert_equal 1, presentation.quantity
       assert_equal :pc, presentation.unit
     end
+
+    def test_name_strips_trailing_period
+      presentation = Tianguis::Variant.new('Caja de 9 kg.')
+      assert_equal 'Caja de 9 kg', presentation.name
+    end
+
+    def test_name_keeps_decimal_separator
+      presentation = Tianguis::Variant.new('Caja 1.5 kg')
+      assert_equal 'Caja 1.5 kg', presentation.name
+    end
   end
 end

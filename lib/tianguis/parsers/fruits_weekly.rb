@@ -4,18 +4,20 @@ module Tianguis
   module Parser
     class FruitsWeekly < ResultTable
       TableRow = Struct.new(:product, :prices, :avg_price)
+      PRICE_COLUMNS = (5..9)
+      AVERAGE_COLUMN = 10
 
-      def initialize(**args)
-        super
-        @year = args[:year]
-        @month = args[:month]
-        @week = args[:week]
+      def initialize(html:, year:, month:, week:)
+        super(html: html)
+        @year = year
+        @month = month
+        @week = week
       end
 
       def price_table
         category = nil
         product = nil
-        table.each_with_object([]) do |row, rows|
+        @price_table ||= table.each_with_object([]) do |row, rows|
           if row.css('.encabTIP2').any?
             category = row.text.strip.downcase
             next
@@ -58,13 +60,16 @@ module Tianguis
       end
 
       def create_prices(item)
-        (5..9).map do |day|
-          price = item.xpath("td[#{day}]").text.to_f
+        PRICE_COLUMNS.map do |day|
+          price = parse_cents(item.xpath("td[#{day}]").text)
           next if price.zero?
 
+          published_at = date(day)
+          next unless published_at
+
           {
-            published_at: date(day),
-            cost_cents: (price * 100).to_i,
+            published_at: published_at,
+            cost_cents: price,
             currency: 'MXN'
           }
         end.compact
@@ -72,9 +77,8 @@ module Tianguis
 
       def avg_price(item)
         {
-          cost_cents: (item.xpath('td[10]').text.to_f * 100).to_i,
-          currency: 'MXN',
-          unit: :kg
+          cost_cents: parse_cents(item.xpath("td[#{AVERAGE_COLUMN}]").text),
+          currency: 'MXN'
         }
       end
 

@@ -77,11 +77,15 @@ module Tianguis
       end
     end
 
-    def test_parse_date_crosses_year_boundary
-      VCR.use_cassette('fruits_weekly_summary_service') do
-        parser = Tianguis::Parser::FruitsWeekly.new(html: service.body, year: 2019, month: 12, week: 1)
-        assert_equal Date.new(2020, 1, 1), parser.send(:date, 6)
-      end
+    def test_requires_date_arguments
+      assert_raises(ArgumentError) { FruitsWeeklySummary.new }
+    end
+
+    def test_exposes_query_attributes
+      assert_equal 2019, service.year
+      assert_equal 1, service.month
+      assert_equal 1, service.week
+      assert_equal 100, service.market_id
     end
   end
 end

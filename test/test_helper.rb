@@ -3,8 +3,10 @@
 $LOAD_PATH.unshift File.expand_path('../lib', __dir__)
 require 'simplecov'
 SimpleCov.start
+SimpleCov.minimum_coverage 98
 require 'tianguis'
 require 'minitest/autorun'
+require 'minitest/mock'
 require 'vcr'
 
 VCR.configure do |config|

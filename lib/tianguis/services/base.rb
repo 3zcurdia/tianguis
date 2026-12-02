@@ -18,7 +18,7 @@ module Tianguis
     end
 
     def request
-      conn.get(path, params)
+      @request ||= conn.get(path, params)
     end
 
     def url
@@ -27,13 +27,8 @@ module Tianguis
 
     def body
       @body ||= begin
-        response_body = request.body
-        if response_body.respond_to?(:force_encoding)
-          encoded = response_body.force_encoding('UTF-8')
-          encoded.valid_encoding? ? encoded : encoded.scrub
-        else
-          response_body
-        end
+        assert_success!
+        encode_body(request.body)
       end
     end
 
@@ -43,6 +38,22 @@ module Tianguis
 
     def path
       raise NotImplementedError, 'Path has not been implemented'
+    end
+
+    private
+
+    def assert_success!
+      status = request.status.to_i
+      return if status.between?(200, 299)
+
+      raise Error, "SNIIM returned HTTP #{status} for #{url}"
+    end
+
+    def encode_body(response_body)
+      return response_body unless response_body.respond_to?(:force_encoding)
+
+      encoded = response_body.dup.force_encoding('UTF-8')
+      encoded.valid_encoding? ? encoded : encoded.scrub
     end
   end
 end

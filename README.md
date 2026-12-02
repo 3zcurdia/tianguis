@@ -21,25 +21,45 @@ Or install it yourself as:
 
 ## Usage
 
+### Fruits and vegetables scraper
 
-### Fruits scrapper
+Set up the scraper (`year`, `month` and `week` are required; `market_id` defaults to `100`):
 
-Setup scrapper
-
-```
-  scrapper = Tianguis::FruitsWeeklySummary.new(year: 2020, month: 1, week: 1)
-```
-
-Load products
-
-```
-  scrapper.products
+```ruby
+scraper = Tianguis::FruitsWeeklySummary.new(year: 2020, month: 1, week: 1)
 ```
 
-Load price table
+Load products:
 
+```ruby
+scraper.products # => array of product hashes
 ```
-  scrapper.price_table
+
+Load the weekly price table:
+
+```ruby
+scraper.price_table
+# => array of Tianguis::Parser::FruitsWeekly::TableRow
+#    row.product   # => product hash
+#    row.prices    # => [{ published_at: Date, cost_cents: Integer, currency: 'MXN' }, ...]
+#    row.avg_price # => { cost_cents: Integer, currency: 'MXN' }
+```
+
+All prices are integer cents in MXN.
+
+### Market list
+
+```ruby
+Tianguis::Market.all
+# => [{ id: 10, state: 'Aguascalientes', name: 'Centro Comercial Agropecuario de Aguascalientes' }, ...]
+```
+
+### Weekly summary facade
+
+```ruby
+summary = Tianguis::Summary.build(year: 2019, month: 1, week: 1)
+summary.price_table
+summary.products
 ```
 
 ## Development
@@ -50,8 +70,8 @@ To install this gem onto your local machine, run `bundle exec rake install`. To 
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/tianguis. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](http://contributor-covenant.org) code of conduct.
+Bug reports and pull requests are welcome on GitHub at https://github.com/3zcurdia/tianguis. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](http://contributor-covenant.org) code of conduct.
 
 ## Code of Conduct
 
-Everyone interacting in the Tianguis project’s codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/[USERNAME]/tianguis/blob/master/CODE_OF_CONDUCT.md).
+Everyone interacting in the Tianguis project’s codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/3zcurdia/tianguis/blob/master/CODE_OF_CONDUCT.md).
