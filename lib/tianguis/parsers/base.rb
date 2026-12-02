@@ -10,7 +10,7 @@ module Tianguis
       end
 
       def page
-        @page ||= Nokogiri::HTML(html)
+        @page ||= Nokogiri::HTML(html.to_s)
       end
     end
   end

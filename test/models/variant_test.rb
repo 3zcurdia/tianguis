@@ -45,5 +45,23 @@ module Tianguis
       assert_equal 1, presentation.quantity
       assert_equal :pc, presentation.unit
     end
+
+    def test_parse_tonelada
+      presentation = Tianguis::Variant.new('Tonelada')
+      assert_equal 1000, presentation.quantity
+      assert_equal :kg, presentation.unit
+    end
+
+    def test_parse_ciento
+      presentation = Tianguis::Variant.new('Ciento')
+      assert_equal 100, presentation.quantity
+      assert_equal :pc, presentation.unit
+    end
+
+    def test_parse_unknown_defaults
+      presentation = Tianguis::Variant.new('Bulto')
+      assert_equal 1, presentation.quantity
+      assert_equal :pc, presentation.unit
+    end
   end
 end

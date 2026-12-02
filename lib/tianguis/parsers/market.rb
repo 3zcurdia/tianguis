@@ -4,18 +4,16 @@ module Tianguis
   module Parser
     class Market < Base
       def table
-        table = page.css('#ddlDestinoInfEsp option')
-        table.shift
-        table
+        page.css('#ddlDestinoInfEsp option').tap(&:shift)
       end
 
       def list
         table.map do |row|
-          state, name = row.text&.split(': ')
+          state, name = row.text.to_s.split(': ', 2)
           {
             id: row.attributes['value']&.value&.to_i,
-            state: state.strip,
-            name: name.strip
+            state: state.to_s.strip,
+            name: name.to_s.strip
           }
         end
       end

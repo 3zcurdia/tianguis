@@ -7,10 +7,13 @@ gemspec
 group :development do
   gem 'awesome_print'
   gem 'pry'
+  gem 'rake', '~> 13.0'
+  gem 'rubocop', '>= 1.60', require: false
 end
 
 group :development, :test do
-  gem 'rubycritic', require: false
+  gem 'base64', require: false
+  gem 'minitest', '~> 5.0'
   gem 'simplecov', require: false
-  gem 'skunk', require: false
+  gem 'vcr', '~> 6.0'
 end

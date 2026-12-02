@@ -21,8 +21,8 @@
 
 ## Conventions & Gotchas
 - Files are `# frozen_string_literal: true`.
-- CI (`.github/workflows/ruby.yml`) runs on push: Ruby 2.6.x, `bundle install`, `bundle exec rake`. Keep default rake task passing.
-- RuboCop config exists (`.rubocop.yml`, target 2.3, 120 line length) but no RuboCop rake task; run manually if needed. `.reek.yml` is an auto-generated todo baseline, not a strict style gate.
+- CI (`.github/workflows/ruby.yml`) runs on push/PR: Ruby 3.3, 3.4 and 4.0, `bundle install`, `bundle exec rake`. Keep default rake task passing.
+- RuboCop config exists (`.rubocop.yml`, target 3.3, 120 line length) but no RuboCop rake task; run manually if needed. `.reek.yml` is an auto-generated todo baseline, not a strict style gate.
 - Tests use VCR cassettes in `test/fixtures/vcr_cassettes/`; service/network tests should wrap HTTP-dependent calls in `VCR.use_cassette(...)`. SimpleCov starts in `test/test_helper.rb`.
 - Gem packaging is git-based (`git ls-files` in gemspec); new files must be tracked to be included in the gem.
 - Price values are represented as integer cents (`cost_cents`, MXN) in parsed output.

@@ -62,5 +62,26 @@ module Tianguis
         assert_equal(Date.new(2019, 1, 4), prices.last[:published_at])
       end
     end
+
+    def test_parse_products_count
+      VCR.use_cassette('fruits_weekly_summary_service') do
+        assert_equal 71, service.products.count
+      end
+    end
+
+    def test_parse_first_price_table_avg_price
+      VCR.use_cassette('fruits_weekly_summary_service') do
+        avg_price = service.price_table.first.avg_price
+        assert_equal 36_11, avg_price[:cost_cents]
+        assert_equal 'MXN', avg_price[:currency]
+      end
+    end
+
+    def test_parse_date_crosses_year_boundary
+      VCR.use_cassette('fruits_weekly_summary_service') do
+        parser = Tianguis::Parser::FruitsWeekly.new(html: service.body, year: 2019, month: 12, week: 1)
+        assert_equal Date.new(2020, 1, 1), parser.send(:date, 6)
+      end
+    end
   end
 end

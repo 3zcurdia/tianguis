@@ -35,5 +35,11 @@ module Tianguis
       assert_equal 9, variant.quantity
       assert_equal :kg, variant.unit
     end
+
+    def test_quality_parse_nil
+      product = Tianguis::Product.new
+      product.quality = nil
+      assert_equal 0, product.quality
+    end
   end
 end

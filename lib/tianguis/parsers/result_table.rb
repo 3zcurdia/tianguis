@@ -8,9 +8,7 @@ module Tianguis
       end
 
       def table
-        table = page.css('#tblResultados tr')
-        table.shift
-        table
+        page.css('#tblResultados tr').tap(&:shift)
       end
     end
   end

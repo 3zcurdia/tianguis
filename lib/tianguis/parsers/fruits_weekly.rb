@@ -15,12 +15,12 @@ module Tianguis
       def price_table
         category = nil
         product = nil
-        price_table = []
-        table.each do |row|
+        table.each_with_object([]) do |row, rows|
           if row.css('.encabTIP2').any?
             category = row.text.strip.downcase
             next
           end
+
           product = if row.xpath('td[1]').text.strip == '-'
                       add_variant(row, product)
                     else
@@ -28,13 +28,12 @@ module Tianguis
                     end
           next unless product
 
-          price_table << TableRow.new(product.to_h, create_prices(row), avg_price(row))
+          rows << TableRow.new(product.to_h, create_prices(row), avg_price(row))
         end
-        price_table
       end
 
       def products
-        products ||= price_table.map { |row| row[:product] }
+        @products ||= price_table.map(&:product)
       end
 
       private
@@ -80,9 +79,14 @@ module Tianguis
       end
 
       def date(day)
-        day, month = table_header(day)&.split('/')
-        month = months[month.downcase.to_sym]
-        Date.new(current_year(month), month, day.to_i)
+        header = table_header(day)
+        return unless header
+
+        day_value, month_value = header.split('/')
+        month_number = months[month_value.to_s.downcase.to_sym]
+        return unless month_number
+
+        Date.new(current_year(month_number), month_number, day_value.to_i)
       end
 
       def current_year(current_month)

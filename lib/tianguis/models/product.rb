@@ -31,7 +31,7 @@ module Tianguis
     private
 
     def calc_quality(value)
-      case value.downcase
+      case value&.downcase
       when /primera/
         1
       when /segunda/
