@@ -62,6 +62,26 @@ summary.price_table
 summary.products
 ```
 
+### Batch scraping
+
+Service instances already memoize their request and parsed result. Reuse an instance when you need both `price_table` and `products`, and reuse a `Market` instance when calling `list` repeatedly.
+
+For bulk jobs, inject the same Faraday connection into multiple services when your adapter supports pooling or persistent connections:
+
+```ruby
+connection = Faraday.new(
+  url: Tianguis::BaseService::BASE_URL,
+  request: { timeout: 30, open_timeout: 10 }
+)
+
+summary = Tianguis::FruitsWeeklySummary.new(
+  year: 2019, month: 1, week: 1, connection: connection
+)
+market = Tianguis::Market.new(connection: connection)
+```
+
+Use one service instance per worker and keep concurrency bounded and conservative—start with two to four workers and rate-limit requests to SNIIM.
+
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.

@@ -4,7 +4,7 @@ require 'test_helper'
 require 'date'
 
 module Tianguis
-  class FruitsWeeklyParserTest < Minitest::Test
+  module FruitsWeeklyParserFixtures
     HTML = <<~HTML
       <table id="tblResultados">
         <tr>
@@ -33,8 +33,16 @@ module Tianguis
           <td>Producto</td><td>Primera</td><td>Caja</td><td>Estado</td>
           <td>10.00</td><td>5.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10.00</td>
         </tr>
+        <tr>
+          <td>Producto 2</td><td>Primera</td><td>Caja</td><td>Estado</td>
+          <td>10.00</td><td>10.00</td><td>10.00</td><td>10.00</td><td>10.00</td><td>10.00</td>
+        </tr>
       </table>
     HTML
+  end
+
+  class FruitsWeeklyParserTest < Minitest::Test
+    include FruitsWeeklyParserFixtures
 
     def parser(html: HTML, year: 2019, month: 1, week: 1)
       Parser::FruitsWeekly.new(html: html, year: year, month: month, week: week)
@@ -99,6 +107,32 @@ module Tianguis
       products = parser.products
       assert_equal 2, products.count
       assert_equal(['Aguacate Hass', 'Aguacate Hass'], products.map { |product| product[:name] })
+    end
+
+    def test_resolves_each_price_header_once
+      subject = parser
+      header_queries = []
+      subject.define_singleton_method(:table_header) do |column|
+        header_queries << column
+        super(column)
+      end
+      subject.price_table
+
+      assert_equal [5, 6, 7, 8, 9], header_queries
+    end
+
+    def test_caches_invalid_price_headers_as_nil
+      subject = parser(html: BAD_DATES_HTML)
+      header_queries = []
+      subject.define_singleton_method(:table_header) do |column|
+        header_queries << column
+        super(column)
+      end
+      price_table = subject.price_table
+
+      assert_empty price_table.first.prices
+      assert_empty price_table.last.prices
+      assert_equal [5, 6, 7, 8, 9], header_queries
     end
 
     def test_skips_prices_when_date_headers_are_unparseable

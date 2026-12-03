@@ -4,12 +4,12 @@ module Tianguis
   class FruitsWeeklySummary < BaseService
     attr_reader :year, :month, :week, :market_id
 
-    def initialize(year:, month:, week:, market_id: 100)
+    def initialize(year:, month:, week:, market_id: 100, connection: nil)
       @year = year
       @month = month
       @week = week
       @market_id = market_id
-      super(Anio: year, Mes: month, Semana: week, DestinoId: market_id)
+      super(Anio: year, Mes: month, Semana: week, DestinoId: market_id, connection: connection)
     end
 
     def path

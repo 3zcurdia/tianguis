@@ -6,8 +6,9 @@ module Tianguis
 
     BASE_URL = 'http://www.economia-sniim.gob.mx'
 
-    def initialize(**args)
+    def initialize(connection: nil, **args)
       @params = args.compact
+      @conn = connection
     end
 
     def conn

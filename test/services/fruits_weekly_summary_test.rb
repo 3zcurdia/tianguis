@@ -81,6 +81,14 @@ module Tianguis
       assert_raises(ArgumentError) { FruitsWeeklySummary.new }
     end
 
+    def test_accepts_injected_connection
+      connection = Object.new
+      summary = FruitsWeeklySummary.new(year: 2019, month: 1, week: 1, connection: connection)
+
+      assert_same connection, summary.conn
+      assert_equal({ Anio: 2019, Mes: 1, Semana: 1, DestinoId: 100 }, summary.params)
+    end
+
     def test_exposes_query_attributes
       assert_equal 2019, service.year
       assert_equal 1, service.month

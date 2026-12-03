@@ -24,6 +24,16 @@ module Tianguis
       assert_equal({ foo: 1 }, service.params)
     end
 
+    def test_uses_injected_connection_without_adding_it_to_params
+      connection = Object.new
+      service = DummyService.new(foo: 1, connection: connection)
+      other_service = DummyService.new(connection: connection)
+
+      assert_same connection, service.conn
+      assert_same service.conn, other_service.conn
+      assert_equal({ foo: 1 }, service.params)
+    end
+
     def test_parser_not_implemented
       service = DummyService.new
       assert_raises(NotImplementedError) { service.parser }
